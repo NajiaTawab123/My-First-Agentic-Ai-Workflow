@@ -1,0 +1,94 @@
+{
+  "name": "Hello World Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        -64
+      ],
+      "id": "de1bc6e2-0c8b-4d5f-91f3-f32c05005756",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b7ef271d-9256-4df4-84f9-07bbfb5c40d6",
+              "name": "message",
+              "value": "I made my first Agentic AI workflow",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -96,
+        -64
+      ],
+      "id": "83d2dd27-133e-430a-860f-3fb9880ab361",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Access the \"message\" field set earlier\nconsole.log($json.message);\nreturn items;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        112,
+        -64
+      ],
+      "id": "5711a02e-659b-4950-8e5f-9ba304d90aaa",
+      "name": "Code"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "61135cd1-5cc9-471c-8fc9-8e6b03f178f8",
+  "meta": {
+    "instanceId": "5c322d920e888da3ca037b9305e65d3d79dcc1d66f8f0e4f079ea37a47c48487"
+  },
+  "id": "oDPTJGSqGiE8eImc",
+  "tags": [
+    {
+      "name": "MY CHATGPT PROJECT1",
+      "id": "qm4fyhh3dMr35E3y",
+      "createdAt": "2025-09-21T06:28:03.427Z",
+      "updatedAt": "2025-09-21T06:28:03.427Z"
+    }
+  ]
+}
